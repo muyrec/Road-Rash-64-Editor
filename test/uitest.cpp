@@ -27,6 +27,8 @@ int main(int c, char **v) {
     std::ifstream f(v[6]); std::string l; auto run = [](int n) { for (int i = 0; i < n; i++) appFrame(.033f); };
     while (std::getline(f, l)) {
         std::istringstream q(l); std::string k; float x, y, x2, y2; q >> k;
+        if (k == "vtx") { ImDrawData *dd = ImGui::GetDrawData(); int mx = 0; for (int i = 0; dd && i < dd->CmdListsCount; i++) mx = std::max(mx, dd->CmdLists[i]->VtxBuffer.Size); printf("vtx total %d max list %d\n", dd ? dd->TotalVtxCount : 0, mx); }
+        if (k == "wheel") { int n; q >> n >> x >> y; for (int i = 0; i < n; i++) { appWheel(-1, x, y); run(1); } }
         if (k == "tap") { q >> x >> y; ptr(0, 1, x, y); run(2); ptr(2, 1, x, y); run(6); }
         if (k == "drag") { q >> x >> y >> x2 >> y2; ptr(0, 1, x, y); run(1); for (int i = 1; i <= 24; i++) { ptr(1, 1, x + (x2 - x) * i / 24, y + (y2 - y) * i / 24); run(1); } ptr(2, 1, x2, y2); run(20); }
         if (k == "pinch") { q >> x >> y >> x2 >> y2; ptr(0, 1, x - x2, y); ptr(0, 2, x + x2, y); run(1); for (int i = 1; i <= 20; i++) { float r = x2 + (y2 - x2) * i / 20; ptr(1, 1, x - r, y); ptr(1, 2, x + r, y); run(1); } ptr(2, 1, 0, 0); ptr(2, 2, 0, 0); run(4); }

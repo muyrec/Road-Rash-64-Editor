@@ -14,8 +14,8 @@ You need your own Road Rash 64 (USA) ROM (`.z64`, `.n64`, `.v64` or `.zip`). Thi
 
 ## Download and run
 
-- **Android 8.0 or later:** download [RR64-Editor-Android-1.0.0.apk](downloads/RR64-Editor-Android-1.0.0.apk) and install it.
-- **Windows 7, 8.1, 10 or 11:** download [RR64-Editor-Windows-1.0.0.zip](downloads/RR64-Editor-Windows-1.0.0.zip), unzip it and run `RR64 Editor.exe`. On 32-bit Windows, use the one in the `32-bit` folder. There is nothing to install.
+- **Android 8.0 or later:** download [RR64-Editor-Android-1.0.1.apk](downloads/RR64-Editor-Android-1.0.1.apk) and install it.
+- **Windows 7, 8.1, 10 or 11:** download [RR64-Editor-Windows-1.0.1.zip](downloads/RR64-Editor-Windows-1.0.1.zip), unzip it and run `RR64 Editor.exe`. On 32-bit Windows, use the one in the `32-bit` folder. There is nothing to install.
 
 ## Building (Linux, or Ubuntu under WSL)
 
