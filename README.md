@@ -22,7 +22,6 @@ You need your own Road Rash 64 (USA) ROM (`.z64`, `.n64`, `.v64` or `.zip`). Thi
 - Android: `ANDROID_SDK_ROOT=/path/to/sdk ./build_android.sh` (JDK, build-tools 35, platform 34, NDK r27)
 - Windows: `./build_windows.sh win64` or `win32` (MinGW-w64)
 
-The Android build signs with `release.keystore`, made on the first build if missing. Keep that file private and backed up: updates only install over an app signed with the same key.
 
 ## What's in src
 
