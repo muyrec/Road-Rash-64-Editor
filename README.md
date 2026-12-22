@@ -12,10 +12,10 @@ It saves a playable ROM, a `.bps` patch with only your changes, or a project fil
 
 You need your own Road Rash 64 (USA) ROM (`.z64`, `.n64`, `.v64` or `.zip`). This project contains no game data; please don't commit a ROM.
 
-## Running
+## Download and run
 
-- **Android 8.0 or later:** install `RR64-Editor.apk`.
-- **Windows 7, 8.1, 10 or 11:** run `RR64 Editor.exe`. There is a 64-bit and a 32-bit version, and nothing to install.
+- **Android 8.0 or later:** download [RR64-Editor-Android-1.0.0.apk](downloads/RR64-Editor-Android-1.0.0.apk) and install it.
+- **Windows 7, 8.1, 10 or 11:** download [RR64-Editor-Windows-1.0.0.zip](downloads/RR64-Editor-Windows-1.0.0.zip), unzip it and run `RR64 Editor.exe`. On 32-bit Windows, use the one in the `32-bit` folder. There is nothing to install.
 
 ## Building (Linux, or Ubuntu under WSL)
 
