@@ -1,0 +1,6 @@
+out/
+*.keystore
+*.z64
+*.n64
+*.v64
+*.rom

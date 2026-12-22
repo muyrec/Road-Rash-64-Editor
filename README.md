@@ -1,0 +1,46 @@
+# Road Rash 64 Editor
+
+A map editor for **Road Rash 64** (USA) on the Nintendo 64, for Android and Windows. Both are native programs built from the same C++ code.
+
+- **Objects:** add, move, turn, swap, copy and delete roadside objects (176 types)
+- **Weapons:** move, swap and delete pickups
+- **Races:** move starts and finishes, change their direction, rename all 58 races
+- **Terrain, surfaces, textures:** shape the ground, set how it behaves, use your own images
+- **Paths:** move the points that races follow
+
+It saves a playable ROM, a `.bps` patch with only your changes, or a project file. Projects also open in the browser version.
+
+You need your own Road Rash 64 (USA) ROM (`.z64`, `.n64`, `.v64` or `.zip`). This project contains no game data; please don't commit a ROM.
+
+## Running
+
+- **Android 8.0 or later:** install `RR64-Editor.apk`.
+- **Windows 7, 8.1, 10 or 11:** run `RR64 Editor.exe`. There is a 64-bit and a 32-bit version, and nothing to install.
+
+## Building (Linux, or Ubuntu under WSL)
+
+- Android: `ANDROID_SDK_ROOT=/path/to/sdk ./build_android.sh` (JDK, build-tools 35, platform 34, NDK r27)
+- Windows: `./build_windows.sh win64` or `win32` (MinGW-w64)
+
+The Android build signs with `release.keystore`, made on the first build if missing. Keep that file private and backed up: updates only install over an app signed with the same key.
+
+## What's in src
+
+| File | What it does |
+|---|---|
+| `core.cpp` | Reads the ROM, rebuilds its tables and checksum, patches, projects |
+| `app.cpp` | The map view, tools and panels |
+| `gfx_es.cpp`, `gfx_gl1.cpp` | Drawing with OpenGL ES 3 (Android) and OpenGL 1.1 (Windows) |
+| `main_android.cpp`, `main_win.cpp` | The app shells |
+
+`test/coretest.cpp` checks the core on a ROM. `test/uitest.cpp` runs the interface without a screen.
+
+## Limits found in the game
+
+- One area holds at most 32 objects.
+- A race's finish must be on its road line, ahead of the start, or the game freezes. The editor snaps to that line.
+- Carnage and Terminal Ride use a different layout, so their start and finish are locked.
+
+## Licence
+
+MIT, see `LICENSE`. Third-party parts keep their own licences: Dear ImGui, miniz (MIT), stb_image (public domain / MIT), Barlow font (SIL OFL 1.1). Map format notes by shygoo (rr64project). This is an unofficial fan tool, not connected with the makers or owners of Road Rash.
