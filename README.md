@@ -12,6 +12,29 @@ It saves a playable ROM, a `.bps` patch with only your changes, or a project fil
 
 You need your own Road Rash 64 (USA) ROM (`.z64`, `.n64`, `.v64` or `.zip`). This project contains no game data; please don't commit a ROM.
 
+## The ROM
+
+The editor was made and tested with the US release of Road Rash 64, the dump below. It checks
+that the data it edits is where the US version keeps it, so other regions and heavily modified
+ROMs are refused when you open them.
+
+| | |
+|---|---|
+| Game | Road Rash 64 (USA) |
+| Internal name | `ROAD RASH 64` |
+| Game code | `NROE` (revision 0) |
+| Size | 32 MB (33,554,432 bytes, 256 Mbit) |
+| Header CRCs | `F050746C` / `247B820B` |
+| MD5 | `28c2373f6d831eec81f6146a809e701b` |
+| SHA-1 | `87727a298f583ec8325f5655088ff21e37b335b2` |
+| SHA-256 | `74e49e863484b5d17dcbe3891b99f2cafe3cf7511aa1dc5427022f699301db73` |
+| CRC32 | `600b3988` |
+
+The checksums are for the big-endian (.z64) byte order. Byte-swapped (.v64) and little-endian
+(.n64) dumps, and zips holding one, also open: the editor converts them to .z64 first, so the
+same dump in another byte order shows different checksums in other tools but works. ROMs saved
+by the editor are .z64, with the header CRCs updated, so their checksums differ from the above.
+
 ## Download and run
 
 - **Android 8.0 or later:** download [RR64-Editor-Android-1.0.1.apk](downloads/RR64-Editor-Android-1.0.1.apk) and install it.
